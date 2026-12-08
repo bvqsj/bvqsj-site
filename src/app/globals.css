@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1f3a2e;
+  --text: #26302b;
+  --brand: #2f6b4c;
+  --brand-dark: #245a3f;
+  --mist: #f2f7f2;
+  --leaf: #e7f1e9;
+  --cream: #f6efe2;
+  --line: #dde5df;
+  --footer: #1f3a2e;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-text: var(--text);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-mist: var(--mist);
+  --color-leaf: var(--leaf);
+  --color-cream: var(--cream);
+  --color-line: var(--line);
+  --color-footer: var(--footer);
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: #fff;
+  color: var(--text);
+  font-family: var(--font-nunito), system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

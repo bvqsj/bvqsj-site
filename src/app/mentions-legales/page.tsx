@@ -10,14 +10,6 @@ export const metadata: Metadata = {
     "Mentions légales du site de l’association Bien vivre quartier St-Jérôme et information sur la protection des données personnelles.",
 };
 
-function ToFill({ children }: { children: ReactNode }) {
-  return (
-    <mark className="rounded bg-yellow-100 px-1.5 py-0.5 font-semibold text-ink">
-      [{children}]
-    </mark>
-  );
-}
-
 function Section({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="mt-10">
@@ -71,10 +63,8 @@ export default function MentionsLegalesPage() {
           </ul>
         </Section>
 
-        <Section title="Directeur de la publication">
-          <p>
-            <ToFill>Nom et qualité du directeur de la publication, à compléter</ToFill>
-          </p>
+        <Section title="Directrice de la publication">
+          <p>Marie Alleno, secrétaire de l’association.</p>
         </Section>
 
         <Section title="Hébergeur">

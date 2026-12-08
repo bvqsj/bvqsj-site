@@ -82,9 +82,8 @@ export async function envoyerAdhesion(
 
   const values = readValues(formData);
 
-  const startedAt = Number(formData.get("startedAt"));
-  const elapsed = Date.now() - startedAt;
-  if (!Number.isFinite(startedAt) || elapsed < MIN_FILL_MS) {
+  const elapsed = Number(formData.get("elapsedMs"));
+  if (!Number.isFinite(elapsed) || elapsed < MIN_FILL_MS) {
     return {
       status: "error",
       message: "Le formulaire a été envoyé trop vite. Merci de vérifier vos réponses et de réessayer.",

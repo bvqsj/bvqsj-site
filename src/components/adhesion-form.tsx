@@ -48,7 +48,9 @@ export function AdhesionForm() {
   }, [state]);
 
   const submit = (formData: FormData) => {
-    formData.set("startedAt", String(startedAt.current));
+    // Durée écoulée mesurée côté navigateur uniquement : les horloges du visiteur
+    // et du serveur peuvent être décalées.
+    formData.set("elapsedMs", String(Date.now() - startedAt.current));
     formAction(formData);
   };
 

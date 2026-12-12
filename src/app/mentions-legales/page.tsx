@@ -144,8 +144,7 @@ export default function MentionsLegalesPage() {
         <Section title="Qui y a accès ?">
           <p>
             Elles ne sont accessibles qu’au bureau et aux membres fondateurs de l’association.
-            Elles ne sont communiquées à aucun autre tiers, notamment la mairie de Lyon, sans votre
-            accord écrit.
+            Elles ne sont communiquées à aucun autre tiers sans votre accord écrit.
           </p>
           <p>
             Pour faire fonctionner le bulletin, l’association s’appuie sur des prestataires

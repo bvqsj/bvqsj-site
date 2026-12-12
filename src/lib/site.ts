@@ -3,7 +3,10 @@
 
 export const SITE = {
   name: "Bien vivre quartier St-Jérôme",
-  email: "contact@bienvivre-quartierstjerome.fr",
+  // Adresse de contact affichée sur le site (décision du 12 décembre 2026).
+  email: "bienvivre.quartierstjerome@gmail.com",
+  // Expéditeur technique des e-mails du bulletin (domaine vérifié chez Resend). Non affiché sur le site.
+  senderEmail: "noreply@bienvivre-quartierstjerome.fr",
   street: "25 rue Saint-Jérôme",
   zipCity: "69007 Lyon",
   rna: "W691113477",

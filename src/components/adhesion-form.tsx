@@ -355,10 +355,10 @@ export function AdhesionForm() {
       <aside className="rounded-2xl bg-cream p-5 text-sm">
         <h2 className="font-sans text-sm font-bold text-ink">Vos données personnelles</h2>
         <p className="mt-2">
-          Elles servent uniquement à gérer votre adhésion et sont destinées au bureau de
-          l’association. Elles ne sont communiquées à aucun autre tiers sans votre accord écrit, et
-          supprimées un an après la fin de votre adhésion. Vous pouvez demander l’accès, la
-          rectification ou la suppression auprès de la secrétaire.{" "}
+          Elles servent uniquement à gérer votre adhésion. Elles ne sont accessibles qu’au bureau et
+          aux membres fondateurs de l’association. Elles ne sont communiquées à aucun autre tiers
+          sans votre accord écrit, et supprimées un an après la fin de votre adhésion. Vous pouvez
+          demander l’accès, la rectification ou la suppression auprès de la secrétaire.{" "}
           <Link href="/mentions-legales#confidentialite" className="text-brand underline">
             Lire la mention d’information complète
           </Link>

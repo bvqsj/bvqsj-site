@@ -143,9 +143,9 @@ export default function MentionsLegalesPage() {
 
         <Section title="Qui y a accès ?">
           <p>
-            Vos données sont destinées au bureau de l’association (et au conseil d’administration le
-            cas échéant). Elles ne sont communiquées à aucun autre tiers, notamment la mairie de
-            Lyon, sans votre accord écrit.
+            Elles ne sont accessibles qu’au bureau et aux membres fondateurs de l’association.
+            Elles ne sont communiquées à aucun autre tiers, notamment la mairie de Lyon, sans votre
+            accord écrit.
           </p>
           <p>
             Pour faire fonctionner le bulletin, l’association s’appuie sur des prestataires
@@ -153,10 +153,6 @@ export default function MentionsLegalesPage() {
           </p>
           <ul className="list-disc space-y-1 pl-5">
             <li>Resend : envoi par courriel de votre demande d’adhésion au bureau ;</li>
-            <li>
-              Cloudflare : redirection de l’adresse {SITE.email} vers la messagerie de
-              l’association ;
-            </li>
             <li>Google (Gmail) : messagerie de l’association, où arrive votre demande ;</li>
             <li>
               Vercel : hébergement du site. Le formulaire ne conserve aucune donnée sur le site

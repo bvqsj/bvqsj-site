@@ -3,8 +3,8 @@ import { SITE } from "@/lib/site";
 
 // Envoi d'e-mails via Resend. Variables d'environnement (jamais dans le dépôt) :
 //   RESEND_API_KEY  clé d'envoi Resend
-//   MAIL_FROM       expéditeur, ex. « Bien vivre quartier St-Jérôme <contact@bienvivre-quartierstjerome.fr> »
-//   MAIL_TO         destinataire des demandes d'adhésion (par défaut : l'adresse de contact)
+//   MAIL_FROM       expéditeur, ex. « Bien vivre quartier St-Jérôme <noreply@bienvivre-quartierstjerome.fr> »
+//   MAIL_TO         destinataire des demandes d'adhésion (par défaut : l'adresse de contact affichée)
 
 type Mail = {
   to: string;
@@ -13,7 +13,7 @@ type Mail = {
   replyTo?: string;
 };
 
-const DEFAULT_FROM = `Bien vivre quartier St-Jérôme <${SITE.email}>`;
+const DEFAULT_FROM = `Bien vivre quartier St-Jérôme <${SITE.senderEmail}>`;
 
 export const MAIL_TO = process.env.MAIL_TO ?? SITE.email;
 

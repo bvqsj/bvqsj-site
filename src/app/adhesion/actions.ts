@@ -31,7 +31,6 @@ function notificationText(values: AdhesionValues, receivedAt: string) {
     `Courriel : ${values.courriel}`,
     `Téléphone : ${values.telephone || "non renseigné"}`,
     `Adresse postale : ${values.adresse}`,
-    `Copropriété d'appartenance : ${values.copropriete}`,
     `Membre du conseil syndical de la copropriété : ${yesNo(values.conseilSyndical)}`,
     `Situation : ${statut}`,
     `Résidence : ${occupation}`,

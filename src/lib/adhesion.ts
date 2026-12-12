@@ -27,7 +27,6 @@ export type AdhesionValues = {
   courriel: string;
   telephone: string;
   adresse: string;
-  copropriete: string;
   conseilSyndical: boolean;
   statut: Statut | "";
   occupation: Occupation | "";
@@ -51,7 +50,6 @@ export const EMPTY_VALUES: AdhesionValues = {
   courriel: "",
   telephone: "",
   adresse: "",
-  copropriete: "",
   conseilSyndical: false,
   statut: "",
   occupation: "",
@@ -80,7 +78,6 @@ export function readValues(data: FormData): AdhesionValues {
     courriel: text(data, "courriel").slice(0, 254),
     telephone: text(data, "telephone").slice(0, 25),
     adresse: text(data, "adresse").slice(0, 250),
-    copropriete: text(data, "copropriete").slice(0, 200),
     conseilSyndical: checked(data, "conseilSyndical"),
     statut: statut === "proprietaire" || statut === "locataire" ? statut : "",
     // Le groupe « résident / non-résident » ne concerne que les propriétaires.
@@ -105,7 +102,6 @@ export function validate(values: AdhesionValues): AdhesionState["errors"] {
   if (values.telephone && !PHONE_RE.test(values.telephone))
     errors.telephone = "Ce numéro semble incorrect.";
   if (!values.adresse) errors.adresse = required;
-  if (!values.copropriete) errors.copropriete = required;
   if (!values.statut) errors.statut = "Indiquez si vous êtes propriétaire ou locataire.";
   if (values.statut === "proprietaire" && !values.occupation)
     errors.occupation = "Indiquez si vous êtes résident ou non-résident.";

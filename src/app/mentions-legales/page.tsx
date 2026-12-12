@@ -124,8 +124,8 @@ export default function MentionsLegalesPage() {
               vos nom, prénom, adresse postale, courriel et, si vous le souhaitez, votre téléphone ;
             </li>
             <li>
-              votre copropriété d’appartenance, le fait d’être propriétaire ou locataire, résident
-              ou non-résident, et le fait d’être membre du conseil syndical de votre copropriété ;
+              le fait d’être propriétaire ou locataire, résident ou non-résident, et le fait d’être
+              membre du conseil syndical de votre copropriété ;
             </li>
             <li>votre catégorie de membre (actif ou adhérent, sympathisant) ;</li>
             <li>

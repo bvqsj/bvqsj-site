@@ -216,24 +216,6 @@ export function AdhesionForm() {
           />
           <FieldError id="err-adresse" message={errors.adresse} />
         </div>
-        <div>
-          <label htmlFor="copropriete" className="font-bold">
-            Copropriété d’appartenance *
-          </label>
-          <input
-            id="copropriete"
-            name="copropriete"
-            defaultValue={values.copropriete}
-            aria-invalid={invalid("copropriete")}
-            aria-describedby={`aide-copropriete${errors.copropriete ? " err-copropriete" : ""}`}
-            className={INPUT}
-          />
-          <p id="aide-copropriete" className="mt-1 text-sm text-text/70">
-            Écrivez « aucune » si vous habitez une maison individuelle ou si vous n’êtes pas
-            concerné.
-          </p>
-          <FieldError id="err-copropriete" message={errors.copropriete} />
-        </div>
         <label className="flex cursor-pointer items-start gap-3">
           <input
             type="checkbox"

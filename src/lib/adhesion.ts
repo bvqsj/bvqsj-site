@@ -31,7 +31,11 @@ export type AdhesionValues = {
   statut: Statut | "";
   occupation: Occupation | "";
   accordStatuts: boolean;
-  accordEmail: boolean;
+  // Obligatoire : convocations et relances par courriel (RI art. 4.1 et 8.1).
+  // L'envoi du formulaire vaut acceptation, elle n'est pas conservée comme un consentement.
+  accordConvocations: boolean;
+  // Facultatif : nouvelles des actions et projets. Transmise au bureau comme information distincte.
+  accordActions: boolean;
 };
 
 export type AdhesionField = keyof AdhesionValues;
@@ -54,7 +58,8 @@ export const EMPTY_VALUES: AdhesionValues = {
   statut: "",
   occupation: "",
   accordStatuts: false,
-  accordEmail: false,
+  accordConvocations: false,
+  accordActions: false,
 };
 
 const text = (data: FormData, key: string) => {
@@ -86,7 +91,8 @@ export function readValues(data: FormData): AdhesionValues {
         ? occupation
         : "",
     accordStatuts: checked(data, "accordStatuts"),
-    accordEmail: checked(data, "accordEmail"),
+    accordConvocations: checked(data, "accordConvocations"),
+    accordActions: checked(data, "accordActions"),
   };
 }
 
@@ -107,7 +113,9 @@ export function validate(values: AdhesionValues): AdhesionState["errors"] {
     errors.occupation = "Indiquez si vous êtes résident ou non-résident.";
   if (!values.accordStatuts)
     errors.accordStatuts = "Cet accord est nécessaire pour adhérer.";
-  if (!values.accordEmail) errors.accordEmail = "Cet accord est nécessaire pour adhérer.";
+  if (!values.accordConvocations)
+    errors.accordConvocations =
+      "Pour adhérer, il faut accepter de recevoir les convocations et les relances par courriel.";
 
   return Object.keys(errors).length > 0 ? errors : undefined;
 }

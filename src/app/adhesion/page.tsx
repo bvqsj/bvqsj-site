@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const NEXT_STEPS = [
   "Le bureau examine votre demande.",
   "Membres actifs : après votre admission, le bureau vous envoie par courriel le lien pour régler la cotisation de 10 € en ligne.",
-  "Vous recevez les convocations et informations par courriel.",
+  "Vous recevez par courriel les convocations aux assemblées générales et les relances de cotisation, ainsi que des nouvelles des actions et projets si vous avez coché la case facultative.",
 ];
 
 export default function AdhesionPage() {

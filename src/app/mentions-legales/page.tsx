@@ -129,16 +129,26 @@ export default function MentionsLegalesPage() {
             </li>
             <li>votre catégorie de membre (actif ou adhérent, sympathisant) ;</li>
             <li>
-              la date et l’heure de votre demande, ainsi que vos deux accords (prise de
-              connaissance des statuts et du règlement intérieur, autorisation d’usage de votre
-              adresse mail).
+              la date et l’heure de votre demande, ainsi que vos accords : prise de connaissance
+              des statuts et du règlement intérieur, acceptation de recevoir par courriel les
+              convocations et les relances de cotisation (obligatoire pour adhérer), et, si vous
+              le souhaitez, des nouvelles des actions et projets de l’association.
             </li>
           </ul>
-          <p>
-            Ces données servent uniquement à examiner et gérer votre adhésion, et à vous adresser
-            les communications liées à la vie de l’association : convocations aux assemblées
-            générales, relances de cotisation, informations sur ses actions.
-          </p>
+          <p>Ces données servent à deux usages distincts :</p>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>
+              examiner et gérer votre adhésion, y compris vous adresser par courriel les
+              convocations aux assemblées générales et les relances de cotisation (articles 4.1 et
+              8.1 du règlement intérieur) ;
+            </li>
+            <li>
+              vous envoyer des nouvelles des actions et projets de l’association, uniquement si vous
+              avez coché la case facultative prévue à cet effet. Vous pouvez retirer cet accord à
+              tout moment en écrivant à la secrétaire : vous ne recevrez alors plus que les
+              convocations et les relances.
+            </li>
+          </ul>
         </Section>
 
         <Section title="Qui y a accès ?">
@@ -186,7 +196,7 @@ export default function MentionsLegalesPage() {
           </p>
         </Section>
 
-        <p className="mt-12 text-sm text-text/70">Dernière mise à jour : 8 décembre 2026.</p>
+        <p className="mt-12 text-sm text-text/70">Dernière mise à jour : 15 décembre 2026.</p>
       </div>
     </>
   );

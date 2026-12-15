@@ -235,7 +235,7 @@ export function AdhesionForm() {
               type="radio"
               name="statut"
               value="proprietaire"
-              checked={statut === "proprietaire"}
+              defaultChecked={values.statut === "proprietaire"}
               onChange={() => setStatut("proprietaire")}
               className="h-4 w-4 accent-brand"
             />
@@ -246,7 +246,7 @@ export function AdhesionForm() {
               type="radio"
               name="statut"
               value="locataire"
-              checked={statut === "locataire"}
+              defaultChecked={values.statut === "locataire"}
               onChange={() => setStatut("locataire")}
               className="h-4 w-4 accent-brand"
             />
@@ -293,13 +293,14 @@ export function AdhesionForm() {
       </fieldset>
 
       <fieldset className="space-y-4">
-        <Legend>Vos accords *</Legend>
+        <Legend>Vos accords</Legend>
         <div>
           <label className="flex cursor-pointer items-start gap-3">
             <input
               type="checkbox"
               name="accordStatuts"
               defaultChecked={values.accordStatuts}
+              aria-required="true"
               aria-invalid={invalid("accordStatuts")}
               aria-describedby={describe("accordStatuts")}
               className="mt-1.5 h-4 w-4 accent-brand"
@@ -309,7 +310,7 @@ export function AdhesionForm() {
               <Link href="/documents" target="_blank" className="text-brand underline">
                 statuts et du règlement intérieur
               </Link>{" "}
-              de l’association et j’en accepte les termes.
+              de l’association et j’en accepte les termes. *
             </span>
           </label>
           <FieldError id="err-accordStatuts" message={errors.accordStatuts} />
@@ -318,28 +319,54 @@ export function AdhesionForm() {
           <label className="flex cursor-pointer items-start gap-3">
             <input
               type="checkbox"
-              name="accordEmail"
-              defaultChecked={values.accordEmail}
-              aria-invalid={invalid("accordEmail")}
-              aria-describedby={describe("accordEmail")}
+              name="accordConvocations"
+              defaultChecked={values.accordConvocations}
+              aria-required="true"
+              aria-invalid={invalid("accordConvocations")}
+              aria-describedby={describe("accordConvocations")}
               className="mt-1.5 h-4 w-4 accent-brand"
             />
-            {/* Texte à 80 % de la taille de la 1re coche (em = taille héritée). */}
-            <span className="text-[0.8em]">
-              J’autorise l’association Bien vivre quartier St-Jérôme à utiliser mon adresse mail
-              pour les communications liées à sa vie : convocations aux assemblées générales,
-              relances de cotisation, informations sur ses actions. Sans cette autorisation, vous
-              ne recevrez pas les informations sur les actions de l’association.
+            <span>
+              J’accepte de recevoir par courriel, à l’adresse indiquée ci-dessus, les convocations
+              aux assemblées générales et les relances de cotisation (art. 4.1 et 8.1 du règlement
+              intérieur). *
             </span>
           </label>
-          <FieldError id="err-accordEmail" message={errors.accordEmail} />
+          <FieldError id="err-accordConvocations" message={errors.accordConvocations} />
+        </div>
+        <div>
+          <label className="flex cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              name="accordActions"
+              defaultChecked={values.accordActions}
+              aria-describedby="aide-accordActions"
+              className="mt-1.5 h-4 w-4 accent-brand"
+            />
+            <span>
+              Je souhaite aussi recevoir par courriel des nouvelles des actions et projets de
+              l’association.
+            </span>
+          </label>
+          <p
+            id="aide-accordActions"
+            className="mt-2 rounded-xl bg-mist p-3 text-sm text-text/80"
+          >
+            Cette case est facultative. Si vous ne la cochez pas, vous recevrez uniquement les
+            convocations et les relances : l’association ne pourra hélas pas vous tenir informé(e)
+            de ses actions et projets entre deux assemblées générales. Vous pouvez changer d’avis à
+            tout moment en écrivant à la secrétaire.
+          </p>
         </div>
       </fieldset>
 
       <aside className="rounded-2xl bg-cream p-5 text-sm">
         <h2 className="font-sans text-sm font-bold text-ink">Vos données personnelles</h2>
         <p className="mt-2">
-          Elles servent uniquement à gérer votre adhésion. Elles ne sont accessibles qu’au bureau et
+          Elles servent à gérer votre adhésion, y compris l’envoi des convocations et des
+          relances. Elles servent à vous envoyer des nouvelles des actions et projets de
+          l’association uniquement si vous cochez la case facultative, et vous pouvez retirer cet
+          accord à tout moment auprès de la secrétaire. Elles ne sont accessibles qu’au bureau et
           aux membres fondateurs de l’association. Elles ne sont communiquées à aucun autre tiers
           sans votre accord écrit, et supprimées un an après la fin de votre adhésion. Vous pouvez
           demander l’accès, la rectification ou la suppression auprès de la secrétaire.{" "}

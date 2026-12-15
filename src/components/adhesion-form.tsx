@@ -324,10 +324,12 @@ export function AdhesionForm() {
               aria-describedby={describe("accordEmail")}
               className="mt-1.5 h-4 w-4 accent-brand"
             />
-            <span>
+            {/* Texte à 80 % de la taille de la 1re coche (em = taille héritée). */}
+            <span className="text-[0.8em]">
               J’autorise l’association Bien vivre quartier St-Jérôme à utiliser mon adresse mail
               pour les communications liées à sa vie : convocations aux assemblées générales,
-              relances de cotisation, informations sur ses actions.
+              relances de cotisation, informations sur ses actions. Sans cette autorisation, vous
+              ne recevrez pas les informations sur les actions de l’association.
             </span>
           </label>
           <FieldError id="err-accordEmail" message={errors.accordEmail} />

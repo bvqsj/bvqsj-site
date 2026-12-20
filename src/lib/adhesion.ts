@@ -43,7 +43,8 @@ export type AdhesionValues = {
 export type AdhesionField = keyof AdhesionValues;
 
 export type AdhesionState = {
-  status: "idle" | "error" | "success";
+  // Un envoi réussi redirige vers /adhesion/merci : il n'y a pas d'état « succès ».
+  status: "idle" | "error";
   message?: string;
   errors?: Partial<Record<AdhesionField, string>>;
   values?: AdhesionValues;

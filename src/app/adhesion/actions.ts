@@ -1,5 +1,6 @@
 "use server";
 
+import { redirect } from "next/navigation";
 import { DOCUMENTS_VERSION_LABEL, SITE } from "@/lib/site";
 import {
   CATEGORIE_LABEL,
@@ -87,7 +88,7 @@ export async function envoyerAdhesion(
   // Champ piège : invisible pour une personne, rempli par la plupart des robots.
   // On répond « succès » sans rien envoyer pour ne pas les renseigner.
   if (typeof formData.get("website") === "string" && formData.get("website") !== "") {
-    return { status: "success" };
+    redirect("/adhesion/merci");
   }
 
   const values = readValues(formData);
@@ -142,5 +143,6 @@ export async function envoyerAdhesion(
     text: confirmationText(values),
   });
 
-  return { status: "success" };
+  // Page de confirmation dédiée (maquette « Confirmation de demande d'adhésion »).
+  redirect("/adhesion/merci");
 }

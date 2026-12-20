@@ -94,26 +94,6 @@ export function AdhesionForm() {
     formAction(formData);
   };
 
-  if (state.status === "success") {
-    return (
-      <div
-        ref={alertRef}
-        tabIndex={-1}
-        role="status"
-        className="rounded-3xl border-2 border-brand bg-leaf p-8"
-      >
-        <h2 className="text-2xl">Votre demande a bien été envoyée</h2>
-        <p className="mt-3">
-          Merci ! Le bureau examine votre demande et vous répond par courriel. Un message
-          d’accusé de réception vient de vous être envoyé.
-        </p>
-        <p className="mt-3 text-sm">
-          Vous ne le voyez pas ? Pensez à vérifier vos courriers indésirables.
-        </p>
-      </div>
-    );
-  }
-
   const describe = (field: AdhesionField) => (errors[field] ? `err-${field}` : undefined);
   const invalid = (field: AdhesionField) => (errors[field] ? true : undefined);
 

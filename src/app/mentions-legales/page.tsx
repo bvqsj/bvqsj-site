@@ -124,8 +124,12 @@ export default function MentionsLegalesPage() {
               vos nom, prénom, adresse postale, courriel et, si vous le souhaitez, votre téléphone ;
             </li>
             <li>
-              le fait d’être propriétaire ou locataire, résident ou non-résident, et le fait d’être
-              membre du conseil syndical de votre copropriété ;
+              le fait d’être propriétaire ou locataire et, pour un propriétaire, résident ou
+              non-résident ;
+            </li>
+            <li>
+              si vous êtes propriétaire et si vous le souhaitez, le fait d’être membre du conseil
+              syndical de votre copropriété (réponse facultative) ;
             </li>
             <li>votre catégorie de membre (actif ou adhérent, sympathisant) ;</li>
             <li>
@@ -135,7 +139,7 @@ export default function MentionsLegalesPage() {
               le souhaitez, des nouvelles des actions et projets de l’association.
             </li>
           </ul>
-          <p>Ces données servent à deux usages distincts :</p>
+          <p>Ces données servent à trois usages distincts :</p>
           <ul className="list-disc space-y-1 pl-5">
             <li>
               examiner et gérer votre adhésion, y compris vous adresser par courriel les
@@ -146,7 +150,11 @@ export default function MentionsLegalesPage() {
               vous envoyer des nouvelles des actions et projets de l’association, uniquement si vous
               avez coché la case facultative prévue à cet effet. Vous pouvez retirer cet accord à
               tout moment en écrivant à la secrétaire : vous ne recevrez alors plus que les
-              convocations et les relances.
+              convocations et les relances ;
+            </li>
+            <li>
+              identifier, au sein de chaque copropriété, un relais parmi les membres du conseil
+              syndical, grâce à votre réponse facultative à la question correspondante.
             </li>
           </ul>
         </Section>
@@ -196,7 +204,7 @@ export default function MentionsLegalesPage() {
           </p>
         </Section>
 
-        <p className="mt-12 text-sm text-text/70">Dernière mise à jour : 15 décembre 2026.</p>
+        <p className="mt-12 text-sm text-text/70">Dernière mise à jour : 20 décembre 2026.</p>
       </div>
     </>
   );

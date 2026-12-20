@@ -4,6 +4,8 @@
 export type Categorie = "actif" | "adherent";
 export type Statut = "proprietaire" | "locataire";
 export type Occupation = "resident" | "non-resident";
+// Facultatif, propriétaires uniquement : oui, non, ou non renseigné ("").
+export type ConseilSyndical = "oui" | "non" | "";
 
 export const CATEGORIE_LABEL: Record<Categorie, string> = {
   actif: "Membre actif (10 € par an)",
@@ -27,7 +29,7 @@ export type AdhesionValues = {
   courriel: string;
   telephone: string;
   adresse: string;
-  conseilSyndical: boolean;
+  conseilSyndical: ConseilSyndical;
   statut: Statut | "";
   occupation: Occupation | "";
   accordStatuts: boolean;
@@ -54,7 +56,7 @@ export const EMPTY_VALUES: AdhesionValues = {
   courriel: "",
   telephone: "",
   adresse: "",
-  conseilSyndical: false,
+  conseilSyndical: "",
   statut: "",
   occupation: "",
   accordStatuts: false,
@@ -76,6 +78,7 @@ export function readValues(data: FormData): AdhesionValues {
   const categorie = text(data, "categorie");
   const statut = text(data, "statut");
   const occupation = text(data, "occupation");
+  const conseil = text(data, "conseilSyndical");
   return {
     categorie: categorie === "actif" || categorie === "adherent" ? categorie : "",
     prenom: text(data, "prenom").slice(0, 100),
@@ -83,7 +86,9 @@ export function readValues(data: FormData): AdhesionValues {
     courriel: text(data, "courriel").slice(0, 254),
     telephone: text(data, "telephone").slice(0, 25),
     adresse: text(data, "adresse").slice(0, 250),
-    conseilSyndical: checked(data, "conseilSyndical"),
+    // La question sur le conseil syndical ne concerne que les propriétaires.
+    conseilSyndical:
+      statut === "proprietaire" && (conseil === "oui" || conseil === "non") ? conseil : "",
     statut: statut === "proprietaire" || statut === "locataire" ? statut : "",
     // Le groupe « résident / non-résident » ne concerne que les propriétaires.
     occupation:
@@ -112,7 +117,8 @@ export function validate(values: AdhesionValues): AdhesionState["errors"] {
   if (values.statut === "proprietaire" && !values.occupation)
     errors.occupation = "Indiquez si vous êtes résident ou non-résident.";
   if (!values.accordStatuts)
-    errors.accordStatuts = "Cet accord est nécessaire pour adhérer.";
+    errors.accordStatuts =
+      "Pour adhérer, il faut avoir pris connaissance des statuts et du règlement intérieur et en accepter les termes.";
   if (!values.accordConvocations)
     errors.accordConvocations =
       "Pour adhérer, il faut accepter de recevoir les convocations et les relances par courriel.";

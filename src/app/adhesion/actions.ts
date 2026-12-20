@@ -21,6 +21,14 @@ function notificationText(values: AdhesionValues, receivedAt: string) {
   const occupation = values.occupation
     ? OCCUPATION_LABEL[values.occupation]
     : "non applicable (locataire)";
+  const conseil =
+    values.statut !== "proprietaire"
+      ? "sans objet (locataire)"
+      : values.conseilSyndical === "oui"
+        ? "oui"
+        : values.conseilSyndical === "non"
+          ? "non"
+          : "non renseigné";
   return [
     "Nouvelle demande d'adhésion reçue par le site.",
     `Reçue le : ${receivedAt}`,
@@ -31,9 +39,9 @@ function notificationText(values: AdhesionValues, receivedAt: string) {
     `Courriel : ${values.courriel}`,
     `Téléphone : ${values.telephone || "non renseigné"}`,
     `Adresse postale : ${values.adresse}`,
-    `Membre du conseil syndical de la copropriété : ${yesNo(values.conseilSyndical)}`,
     `Situation : ${statut}`,
     `Résidence : ${occupation}`,
+    `Membre du conseil syndical de la copropriété (réponse facultative) : ${conseil}`,
     "",
     "Accords donnés par la personne (cases cochées au moment de l'envoi) :",
     `- A pris connaissance des statuts et du règlement intérieur et en accepte les termes : ${yesNo(values.accordStatuts)} (${DOCUMENTS_VERSION_LABEL})`,

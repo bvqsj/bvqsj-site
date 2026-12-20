@@ -7,6 +7,17 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   );
 }
 
+// Astérisque des champs obligatoires : collé au mot qui précède (aucun espace avant),
+// petit, en exposant, sans décaler la ligne. Décoratif : l'obligation est portée
+// par l'attribut `required` du champ.
+export function RequiredMark() {
+  return (
+    <span aria-hidden="true" className="align-super text-[0.65em] leading-[0]">
+      *
+    </span>
+  );
+}
+
 const BUTTON_BASE =
   "inline-flex items-center justify-center rounded-full px-6 py-3 font-bold transition-colors";
 

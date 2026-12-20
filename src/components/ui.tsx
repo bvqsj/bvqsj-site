@@ -37,8 +37,10 @@ export function ButtonLink({
   const isFile = href.endsWith(".pdf");
   if (isFile) {
     return (
-      <a href={href} className={`${BUTTON_BASE} ${style}`}>
+      // Un PDF s'ouvre dans un nouvel onglet ; l'indication est lue par les lecteurs d'écran.
+      <a href={href} target="_blank" rel="noopener noreferrer" className={`${BUTTON_BASE} ${style}`}>
         {children}
+        <span className="sr-only"> (s’ouvre dans un nouvel onglet)</span>
       </a>
     );
   }
